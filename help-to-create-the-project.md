@@ -48,6 +48,7 @@ admin -> <password>
 `python manage.py makemigrations`
 
 `python manage.py migrate`
+
 Requirements:
 * The directories migrations in very app folder
 * below the empty file __init__.py
