@@ -2,28 +2,25 @@
 ##create a virtual environment
 `pip install virtualenv`
 
-###create a virtual environment
+##create a virtual environment
 `python3 -m venv env`
 
 The result is the folder "env"
 
-###  Aktivierung von env
-# normales
-env\Scripts\activate.bat
-# bei einer Windows PowerShell
-.\env\Scripts\Activate.ps1
+##activation of virtual environment
+normal Windows terminal
+`env\Scripts\activate.bat`
+Windows PowerShell
+`env\Scripts\Activate.ps1`
 
-# myenv verlassen
+##stop environment
 env\Scripts\deactivate.bat
 
-#Interpreter auswählen
-View > Command Palette
+#Installation django
+`python -m pip install --upgrade pip`
+`python -m pip install django`
 
-#Install django
-python -m pip install --upgrade pip
-python -m pip install django
-
-# Version prüfen
+check version
 python -m django version
 
 #Projekt erstellen
