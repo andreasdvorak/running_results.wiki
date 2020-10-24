@@ -46,10 +46,12 @@ admin -> <password>
 
 ## aus dem Datenmodel wird die Datenbank aufgebaut
 `python manage.py makemigrations`
+
 `python manage.py migrate`
 Requirements:
 * The directories migrations in very app folder
 * below the empty file __init__.py
+
 
 ## Python shell
 `python manage.py shell`
