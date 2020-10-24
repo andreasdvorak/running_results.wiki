@@ -41,7 +41,6 @@ http://127.0.0.1:8000/
 ## Erstelllung von einem superuser
 `python manage.py createsuperuser`
 
-admin -> <password>
 
 ## aus dem Datenmodel wird die Datenbank aufgebaut
 `python manage.py makemigrations`
