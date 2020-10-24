@@ -1,4 +1,4 @@
-# inital setup
+# inital setup of the environment
 ## create a virtual environment
 `pip install virtualenv`
 
@@ -22,7 +22,7 @@ env\Scripts\deactivate.bat
 
 check version
 python -m django version
-
+----
 # Projekt erstellen
 django-admin startproject running_results
 
@@ -39,7 +39,7 @@ python manage.py startapp user
 # Administration
 http://127.0.0.1:8000/admin
 
-#Erstelllung von einem superuser
+# Erstelllung von einem superuser
 python manage.py createsuperuser
 admin -> admin
 
