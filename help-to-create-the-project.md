@@ -23,7 +23,6 @@ env\Scripts\deactivate.bat
 check version
 python -m django version
 
-----
 # Projekt erstellen
 django-admin startproject running_results
 
@@ -36,7 +35,6 @@ http://127.0.0.1:8000/
 # user App erstellen
 `python manage.py startapp user`
 
-----
 ## Administration
 `http://127.0.0.1:8000/admin`
 
