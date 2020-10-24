@@ -1,11 +1,13 @@
-# help to create the project
-pip install virtualenv
+#inital setup
+##create a virtual environment
+`pip install virtualenv`
 
-#project environment erstellen
-python3 -m venv env
-# Es entsteht der Ordner env
+###create a virtual environment
+`python3 -m venv env`
 
-# Aktivierung von env
+The result is the folder "env"
+
+###  Aktivierung von env
 # normales
 env\Scripts\activate.bat
 # bei einer Windows PowerShell
