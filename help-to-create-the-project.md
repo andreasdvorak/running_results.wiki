@@ -56,3 +56,10 @@ Requirements:
 
 ## Python shell
 `python manage.py shell`
+
+## delete the database
+To create an empty database delete the following files in very app
+* migrations/__pycache__
+* migrations/0* Dateien
+Delete the database file
+* db.sqlite3
