@@ -34,14 +34,15 @@ Aufrufen
 http://127.0.0.1:8000/
 
 # user App erstellen
-python manage.py startapp user
+`python manage.py startapp user`
 
 ----
 ## Administration
-http://127.0.0.1:8000/admin
+`http://127.0.0.1:8000/admin`
 
 ## Erstelllung von einem superuser
 `python manage.py createsuperuser`
+
 admin -> <password>
 
 ## aus dem Datenmodel wird die Datenbank aufgebaut
