@@ -1,29 +1,29 @@
-#inital setup
-##create a virtual environment
+# inital setup
+## create a virtual environment
 `pip install virtualenv`
 
-##create a virtual environment
+## create a virtual environment
 `python3 -m venv env`
 
 The result is the folder "env"
 
-##activation of virtual environment
+## activation of virtual environment
 normal Windows terminal
 `env\Scripts\activate.bat`
 Windows PowerShell
 `env\Scripts\Activate.ps1`
 
-##stop environment
+## stop environment
 env\Scripts\deactivate.bat
 
-#Installation django
+# Installation django
 `python -m pip install --upgrade pip`
 `python -m pip install django`
 
 check version
 python -m django version
 
-#Projekt erstellen
+# Projekt erstellen
 django-admin startproject running_results
 
 Starten
