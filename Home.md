@@ -1,4 +1,4 @@
-Welcome to the bestenliste_laufen wiki!
+Welcome to the running results wiki!
 
 The purpose of the software is to organize middle and long distance running results.
 
