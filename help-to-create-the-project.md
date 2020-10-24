@@ -22,6 +22,7 @@ env\Scripts\deactivate.bat
 
 check version
 python -m django version
+
 ----
 # Projekt erstellen
 django-admin startproject running_results
