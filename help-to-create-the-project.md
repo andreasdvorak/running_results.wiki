@@ -37,17 +37,19 @@ http://127.0.0.1:8000/
 python manage.py startapp user
 
 ----
-# Administration
+## Administration
 http://127.0.0.1:8000/admin
 
-# Erstelllung von einem superuser
-python manage.py createsuperuser
-admin -> admin
+## Erstelllung von einem superuser
+`python manage.py createsuperuser`
+admin -> <password>
 
-# aus dem Datenmodel wird die Datenbank aufgebaut
-python manage.py makemigrations
-python manage.py migrate
-# dafür muss das Verzeichnis migrations und darunter die leere Datei __init__.py existieren
+## aus dem Datenmodel wird die Datenbank aufgebaut
+`python manage.py makemigrations`
+`python manage.py migrate`
+Requirements:
+* The directories migrations in very app folder
+* below the empty file __init__.py
 
-# Python shell
-python manage.py shell
+## Python shell
+`python manage.py shell`
