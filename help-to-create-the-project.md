@@ -16,6 +16,10 @@ Windows PowerShell
 ## stop environment
 env\Scripts\deactivate.bat
 
+## freeze the dependencies to a requirements file.
+
+`pip freeze > requirements. txt`
+
 # Installation django
 `python -m pip install --upgrade pip`
 `python -m pip install django`
