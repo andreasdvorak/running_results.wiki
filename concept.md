@@ -28,5 +28,8 @@ App: distances
 - Import von Datei mit Strecken
 
 App: members
-- Mitgliederverwaltung
-- Import von csv-Datei
+- Import of csv file
+- Year of birth
+- firstname
+- lastname
+- sex
