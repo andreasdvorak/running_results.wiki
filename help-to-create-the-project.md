@@ -26,6 +26,7 @@ env\Scripts\deactivate.bat
 
 # Installation django
 `python -m pip install --upgrade pip`
+
 `python -m pip install django`
 
 check version
