@@ -16,6 +16,7 @@ Windows PowerShell
 ## stop environment
 env\Scripts\deactivate.bat
 
+# pip versions
 ## freeze the dependencies to a requirements file.
 
 `pip freeze > requirements.txt`
