@@ -9,8 +9,11 @@ The result is the folder "env"
 
 ## activation of virtual environment
 normal Windows terminal
+
 `env\Scripts\activate.bat`
+
 Windows PowerShell
+
 `env\Scripts\Activate.ps1`
 
 ## stop environment
