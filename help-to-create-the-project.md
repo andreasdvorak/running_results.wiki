@@ -44,6 +44,9 @@ python manage.py runserver
 Aufrufen
 http://127.0.0.1:8000/
 
+# create app
+`python manage.py startapp app`
+
 # user App erstellen
 `python manage.py startapp user`
 
