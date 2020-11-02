@@ -1,7 +1,9 @@
-Funktionen:
-- Protokollierung
-- Bereich für Erfassung von Daten ohne Anmeldung
-  Die Daten sollen dann in einem Prüfbereich auftauchen.
+functions:
+* logging
+* unauthorized user should be able to add results, these results should be verified by an authorized user
+
+App: members
+* members of the club with results
 
 App: users
 - Bereich Nutzerverwaltung (Personen die Datenverwalten)
