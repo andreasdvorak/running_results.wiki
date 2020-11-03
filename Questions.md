@@ -1,4 +1,3 @@
-- Wie kann static/css/style.css aktivert werden?
 - Macht es Sinn alle apps beim admin zu registrieren
 from django.contrib import admin
 # Register your models here.
