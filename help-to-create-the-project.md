@@ -38,6 +38,10 @@ python -m django version
 # Projekt erstellen
 django-admin startproject running_results
 
+# Installation of bootstrap
+https://pypi.org/project/django-bootstrap-static/
+`pip install django-bootstrap-static`
+
 Starten
 python manage.py runserver
 
