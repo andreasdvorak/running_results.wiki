@@ -40,10 +40,12 @@ django-admin startproject running_results
 
 # Installation of bootstrap
 https://pypi.org/project/django-bootstrap-static/
+
 `pip install django-bootstrap-static`
+
 https://getbootstrap.com
 
-Starten
+#Starten
 python manage.py runserver
 
 Aufrufen
