@@ -51,15 +51,16 @@ python manage.py runserver
 Aufrufen
 http://127.0.0.1:8000/
 
-# create app events
+# Apps
+## create app events
 app to manage events
 
 `python manage.py startapp app`
 
-# user App erstellen
+## user App erstellen
 `python manage.py startapp user`
 
-# create app pages
+## create app pages
 app to manage home, help, etc.
 
 `python manage.py startapp pages`
