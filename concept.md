@@ -24,6 +24,5 @@ App: results
 - Ergebnisse sollen auch importiert werden können.
 
 App: distances
-- Streckenverwaltung
-- min und max Werte
-- Import von Datei mit Strecken
+- min and max values
+- Import of distances with csv file
