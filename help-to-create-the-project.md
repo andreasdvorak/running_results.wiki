@@ -45,20 +45,21 @@ https://pypi.org/project/django-bootstrap-static/
 
 https://getbootstrap.com
 
-#Starten
+#Start
 python manage.py runserver
 
-Aufrufen
 http://127.0.0.1:8000/
 
 # Apps
-## create app events
+## events
 app to manage events
 
-`python manage.py startapp app`
+`python manage.py startapp events`
 
-## user App erstellen
-`python manage.py startapp user`
+## member
+app to manage the member of the club wit running results
+
+`python manage.py startapp member`
 
 ## create app pages
 app to manage home, help, etc.
