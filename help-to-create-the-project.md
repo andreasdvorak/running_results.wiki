@@ -66,11 +66,15 @@ app to manage the member of the club wit running results
 
 `python manage.py startapp member`
 
-## create app pages
+## pages
 app to manage home, help, etc.
 
 `python manage.py startapp pages`
 
+## agegroups
+app to manage the agegroups
+
+`python manage.py startapp agegroups`
 
 ## Administration
 `http://127.0.0.1:8000/admin`
