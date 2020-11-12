@@ -45,7 +45,7 @@ https://pypi.org/project/django-bootstrap-static/
 
 https://getbootstrap.com
 
-#Start
+# Start
 python manage.py runserver
 
 http://127.0.0.1:8000/
@@ -75,6 +75,11 @@ app to manage home, help, etc.
 app to manage the agegroups
 
 `python manage.py startapp agegroups`
+
+## results
+app to manage the results
+
+`python manage.py startapp results`
 
 ## Administration
 `http://127.0.0.1:8000/admin`
