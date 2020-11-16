@@ -51,30 +51,10 @@ python manage.py runserver
 http://127.0.0.1:8000/
 
 # Apps
-## distances
-app to manage distances
-
-`python manage.py startapp distances`
-
-## events
-app to manage events
-
-`python manage.py startapp events`
-
-## member
-app to manage the member of the club wit running results
-
-`python manage.py startapp member`
-
 ## pages
 app to manage home, help, etc.
 
 `python manage.py startapp pages`
-
-## agegroups
-app to manage the agegroups
-
-`python manage.py startapp agegroups`
 
 ## results
 app to manage the results
