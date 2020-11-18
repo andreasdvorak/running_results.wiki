@@ -56,10 +56,10 @@ app to manage home, help, etc.
 
 `python manage.py startapp pages`
 
-## results
-app to manage the results
+## resultsapp
+app to manage the results and the additional data
 
-`python manage.py startapp results`
+`python manage.py startapp resultsapp`
 
 ## Administration
 `http://127.0.0.1:8000/admin`
