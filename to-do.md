@@ -6,3 +6,6 @@ upload distances and agegroups
 
 # create tests
 how can that be done?
+
+# error handeling
+* csv import
