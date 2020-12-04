@@ -25,7 +25,12 @@ realy clear up
 `python manage.py sqlflush | python manage.py dbshell`
 
 ## delete files
+delete the following files in very app
+* migrations/__pycache__
+* migrations/0*
 
+Delete the database file
+* db.sqlite3
 
 # dbshell
 ## prepare Windows
