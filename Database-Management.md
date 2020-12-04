@@ -1,8 +1,10 @@
 # Database creation
 Create migration files
+
 `python manage.py makemigrations`
 
 Apply migrations to database
+
 `python manage.py migrate`
 
 # Database clean up
