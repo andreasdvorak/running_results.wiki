@@ -22,10 +22,10 @@ env\Scripts\deactivate.bat
 # pip versions
 ## freeze the dependencies to a requirements file.
 
-`pip freeze > requirements.txt`
+`python -m pip freeze > requirements.txt`
 
 ## install the requirements on the destination host
-`pip install -r requirements.txt`
+`python -m pip install -r requirements.txt`
 
 # Installation django
 `python -m pip install --upgrade pip`
