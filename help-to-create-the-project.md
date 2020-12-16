@@ -28,7 +28,7 @@ env\Scripts\deactivate.bat
 
 `python -m pip install django`
 
-# Installation of bootstrap
+## Installation of bootstrap
 https://pypi.org/project/django-bootstrap-static/
 
 `pip install django-bootstrap-static`
