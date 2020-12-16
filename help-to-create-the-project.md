@@ -19,24 +19,14 @@ Windows PowerShell
 ## stop environment
 env\Scripts\deactivate.bat
 
-# pip versions
-## freeze the dependencies to a requirements file.
+# pip
+## Upgrade pip
 
-`python -m pip freeze > requirements.txt`
-
-## install the requirements on the destination host
-`python -m pip install -r requirements.txt`
-
-# Installation django
 `python -m pip install --upgrade pip`
 
+## Installation django
+
 `python -m pip install django`
-
-check version
-python -m django version
-
-# Projekt erstellen
-django-admin startproject running_results
 
 # Installation of bootstrap
 https://pypi.org/project/django-bootstrap-static/
@@ -45,15 +35,34 @@ https://pypi.org/project/django-bootstrap-static/
 
 https://getbootstrap.com
 
+## Postgres
+https://hub.docker.com/_/postgres/
+
+`pip install psycopg2`
+
+## freeze the dependencies to a requirements file.
+
+`python -m pip freeze > requirements.txt`
+
+## install the requirements on the destination host
+`python -m pip install -r requirements.txt`
+
+
+## check version
+
+`python -m django version`
+
+# Create project
+
+`django-admin startproject running_results`
+
+
 # Start
 python manage.py runserver
 
 http://127.0.0.1:8000/
 
 # Apps
-## pages
-app to manage home, help, etc.
-
 `python manage.py startapp pages`
 
 ## resultsapp
