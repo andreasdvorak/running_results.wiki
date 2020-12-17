@@ -63,7 +63,6 @@ python manage.py runserver
 http://127.0.0.1:8000/
 
 # Apps
-`python manage.py startapp pages`
 
 ## resultsapp
 app to manage the results and the additional data
