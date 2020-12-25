@@ -10,3 +10,10 @@ pytest
 
 # error handeling
 * csv import
+
+# statics
+* number member
+* number events for each year
+* number of results male for each year
+* number of results femal for each year
+* number of results for each event
