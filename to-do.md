@@ -11,6 +11,9 @@ pytest
 # error handeling
 * csv import
 
+# results with distance
+e.g. 1 hour run need to be a special solution to be added and show in record results
+
 # statics
 * number member
 * number events for each year
