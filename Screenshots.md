@@ -1,49 +1,46 @@
 # Admin
-** Show User **
+**Show User**
 [[images/admin_show_user.png]]
 
-** Add User **
-[[images/admin_add_user.png]]
-
-** Show Age Groups **
+**Show Age Groups**
 [[images/admin_show_agegroups.png]]
 
-** Show Distances **
+**Show Distances**
 [[images/admin_show_distances.png]]
 
-** Show Events **
+**Show Events**
 [[images/admin_show_events.png]]
 
-** Show Member **
+**Show Member**
 [[images/admin_show_member.png]]
 
-** Add Member **
+**Add Member**
 [[images/admin_add_member.png]]
 
-** Show Results **
+**Show Results**
 [[images/admin_show_results.png]]
 
-** Add Results **
-[[images/admin_add_results.png]]
+**Add Result**
+[[images/admin_add_result.png]]
 
-** Export Results **
+**Export Results**
 [[images/admin_export_results.png]]
 
-** Show Results **
+**Show Results**
 [[images/admin_export_results.png]]
 
 # Public
-** Show Distances **
+**Show Distances**
 [[images/public_show_distances.png]]
 
-** Show Distances **
+**Show Distances**
 [[images/public_show_distances.png]]
 
-** Show Events **
+**Show Events**
 [[images/public_show_events.png]]
 
-** Show Records Male **
+**Show Records Male**
 [[images/public_show_records_male.png]]
 
-** Show annual Records Female **
-[[images/public_show__annual_records_female.png]]
+**Show annual Records Female**
+[[images/public_show_annual_records_female.png]]
