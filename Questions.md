@@ -1,2 +1,0 @@
-* date     = models.CharField(max_length=10) sollte date sein mit deutscher Syntax
-* I you delete an distance or other element in die admin interface, you only get the message "... object (number)". This should be the distance name.
