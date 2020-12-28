@@ -18,11 +18,15 @@
 
 ***
 
-**Show Disciplines**
-[[images/admin_show_disciplines.png]]
+**Show Disciplines Distance**
+[[images/admin_show_disciplines_distance.png]]
 
 ***
 
+**Show Disciplines Time**
+[[images/admin_show_disciplines_time.png]]
+
+***
 **Show Events**
 [[images/admin_show_events.png]]
 
