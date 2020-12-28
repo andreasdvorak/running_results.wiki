@@ -4,6 +4,10 @@
 ***
 
 # Admin
+**Start**
+[[images/admin_start.png]]
+
+***
 **Show User**
 [[images/admin_show_user.png]]
 
@@ -55,23 +59,18 @@
 ***
 
 # Public
-**Show Distances**
-[[images/public_show_distances.png]]
-
-***
-
-**Show Distances**
-[[images/public_show_distances.png]]
-
-***
-
-**Show Statistics**
-[[images/public_show_statistics.png]]
+**Show Disciplines**
+[[images/public_show_disciplines.png]]
 
 ***
 
 **Show Events**
 [[images/public_show_events.png]]
+
+***
+
+**Show Statistics**
+[[images/public_show_statistics.png]]
 
 ***
 
