@@ -1,3 +1,8 @@
+# Home
+[[images/home.png]]
+
+***
+
 # Admin
 **Show User**
 [[images/admin_show_user.png]]
@@ -9,8 +14,8 @@
 
 ***
 
-**Show Distances**
-[[images/admin_show_distances.png]]
+**Show Disciplines**
+[[images/admin_show_disciplines.png]]
 
 ***
 
@@ -60,6 +65,11 @@
 
 ***
 
+**Show Statistics**
+[[images/public_show_statistics.png]]
+
+***
+
 **Show Events**
 [[images/public_show_events.png]]
 
@@ -72,3 +82,8 @@
 
 **Show annual Records Female**
 [[images/public_show_annual_records_female.png]]
+
+***
+
+**Show club details**
+[[images/public_show_club_details.png]]
