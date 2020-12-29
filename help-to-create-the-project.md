@@ -35,11 +35,6 @@ https://pypi.org/project/django-bootstrap-static/
 
 https://getbootstrap.com
 
-## Postgres
-https://hub.docker.com/_/postgres/
-
-`pip install psycopg2`
-
 ## freeze the dependencies to a requirements file.
 
 `python -m pip freeze > requirements.txt`
