@@ -1,14 +1,35 @@
-# Import distances
-The file to import distances muss have the following format. There are two categories.
+# Get startet
+## Add club detail
+To customize the software add the club details.
 
-**distance**
+## Import disciplines distances
+Customize the file import/disciplines_distance.csv
 
-minimum time;maximum time;name of distance;category
+## Import disciplines distances
+Customize the file import/disciplines_time.csv
 
-00:01:40;00:05:00;800 Meter;distance
+# What is member?
+A member ist a person ( club member ) with results.
 
-**time**
+# Two categories of disciplines
+There are to categories of disciplines
+* category distance with the value time
+* category time with the value distance
 
-minimum distance;maximum distance;name of time;category
+# Import disciplines
+## discipline distance
+To import disciplines with the category distance you need the following csv format:
 
-8000;21000;1 Stunde;time
+minimum time (hh:mm:ss);maximum time (hh:mm:ss);name of distance
+
+e.g.
+00:01:40;00:05:00;800 Meter
+
+## discipline time
+To import disciplines with the category time you need the following csv format:
+
+minimum distance in meter;maximum distance in meter;name of time discipline
+
+e.g.
+8000;21000;1 hour
+
