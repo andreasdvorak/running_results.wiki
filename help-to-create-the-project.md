@@ -1,4 +1,4 @@
-# inital setup of the environment
+# initial setup of the environment
 ## create a virtual environment
 `pip install virtualenv`
 
@@ -67,13 +67,13 @@ app to manage the results and the additional data
 ## Administration
 `http://127.0.0.1:8000/admin`
 
-## Erstelllung von einem superuser
+## Create a superuser
 `python manage.py createsuperuser`
 
-
-## aus dem Datenmodel wird die Datenbank aufgebaut
+## create a data model for python
 `python manage.py makemigrations`
 
+## create the database structure
 `python manage.py migrate`
 
 Requirements:
@@ -83,3 +83,10 @@ Requirements:
 
 ## Python shell
 `python manage.py shell`
+
+# Documentation
+## django-bootstrap
+https://django-bootstrap4.readthedocs.io/en/latest/
+
+## django-environ
+https://django-environ.readthedocs.io/en/latest/
