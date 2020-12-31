@@ -30,6 +30,12 @@ DATABASES = {
 
 }
 
+# After pip install
+The COPY is only done, when the image is build. So after an installation of a pip module we need the build parameter.
+
+run the following command, otherwise the new pip module is missing and you get an error
+'docker-compose up --build'
+
 Test docker
 'docker build .'
 

@@ -12,6 +12,7 @@ Apply migrations to database
 Show what would happen
 `python manage.py sqlflush`
 
+```
 BEGIN;
 DELETE FROM "resultsapp_agegroup";
 DELETE FROM "resultsapp_event";
@@ -29,8 +30,9 @@ DELETE FROM "auth_permission";
 DELETE FROM "auth_user_groups";
 UPDATE "sqlite_sequence" SET "seq" = 0 WHERE "name" IN ('resultsapp_agegroup', 'resultsapp_event', 'django_admin_log', 'resultsapp_distance', 'auth_group', 'auth_user', 'django_session', 'resultsapp_member', 'auth_user_user_permissions', 'resultsapp_result', 'django_content_type', 'auth_group_permissions', 'auth_permission', 'auth_user_groups');
 COMMIT;
+```
 
-realy clear up
+really clear up
 `python manage.py sqlflush | python manage.py dbshell`
 
 ## delete files
@@ -55,3 +57,22 @@ German: Systemeigenschaften -> Umgebungsvariablen
 `python manage.py dbshell`
 
 now you can use normal sql commands
+
+# unsorted
+## Abfragen der Datenbank der Klasse Post in models von der app blog
+from blog.models import Post
+Post.objects.all()
+
+from django.contrib.auth.models import Events
+Events.objects.all()
+me = Events.objects.get(username='admin')
+Post.objects.create(author=me, title='Sample title', text='Test')
+Post.objects.filter(author=me)
+Post.objects.filter(title__contains='title')
+
+## Neuerstellung von Migration und Datenbank durch Löschen von
+migrations/__pycache__
+migrations/0* Dateien
+db.sqlite3
+
+Dann das Datenmodel siehe oben neu aufbauen
