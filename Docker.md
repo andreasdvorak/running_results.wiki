@@ -84,3 +84,14 @@ run docker-compose with a special yml file
 `docker-compose exec web python manage.py migrate`
 
 `docker-compose exec web python manage.py createsuperuser`
+
+# Backup
+## Postgres
+`docker ps`
+
+`docker exec <container id> /usr/bin/pg_dump -U postgres postgres > backup.sql`
+
+## env files
+`docker cp <container id>:/app/.env env_1`
+
+`docker cp <container id>:/app/running_results/.env env_2`
