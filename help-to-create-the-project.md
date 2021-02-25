@@ -1,13 +1,20 @@
 # initial setup of the environment
 ## create a virtual environment
-`pip install virtualenv`
+`pip3 install virtualenv`
 
-## create a virtual environment
+## create a virtual environment Linux
+`virtualenv -p python3 env`
+
+## create a virtual environment Windows
 `python3 -m venv env`
 
 The result is the folder "env"
 
 ## activation of virtual environment
+Linux
+
+`. env/bin/activate`
+
 normal Windows terminal
 
 `env\Scripts\activate.bat`
@@ -17,7 +24,12 @@ Windows PowerShell
 `env\Scripts\Activate.ps1`
 
 ## stop environment
-env\Scripts\deactivate.bat
+Linux
+`deactivate`
+
+Windows
+
+`env\Scripts\deactivate.bat`
 
 # pip
 ## Upgrade pip

@@ -68,6 +68,10 @@ Clean up unused images
 
 `docker image prune`
 
+Clean up unused volumes
+
+`docker volume prune`
+
 ## Docker compose commands
 run docker-compose
 
@@ -84,6 +88,15 @@ run docker-compose with a special yml file
 `docker-compose exec web python manage.py migrate`
 
 `docker-compose exec web python manage.py createsuperuser`
+
+Open bash in container
+`docker exec it <container-name> bash`
+
+Show size of docker
+`docker system df`
+
+Inspect images
+`docker inspect <container-id>`
 
 # Backup
 ## Postgres
