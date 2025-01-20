@@ -1,6 +1,38 @@
 # Get startet
+If the software is running you need to perform some tasks to use it.
+## Create a user
+To create a group and user you need to login with the admin account.
+
+[[images/start_page.png]]
+
+At first create a group with permissions to add results.
+
+[[images/user_and_groups.png]]
+
+Name: normal
+
+alle Permissions
+- for discipline time
+- event
+- member
+- result distance
+- result time
+
+[[images/group_permissions.png]]
+
+Then add a user to the group.
+
+[[images/add_user.png]]
+
+Now add the group to the user. The user needs the permission to login to the admin page. Add the group normal.
+
+[[images/add_permissions_to_user.png]]
+
+
 ## Add club detail
 To customize the software add the club details.
+
+[[images/add_club.png]]
 
 ## Import disciplines distances
 Customize the file import/disciplines_distance.csv
