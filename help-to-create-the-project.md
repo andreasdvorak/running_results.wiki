@@ -1,9 +1,11 @@
 # initial setup of the environment
 ## create a virtual environment
-`pip3 install virtualenv`
+## On Debian/Ubuntu systems
+    sudo apt update
+    sudo apt install python3 python3-venv python3-pip
 
 ## create a virtual environment Linux
-`virtualenv -p python3 env`
+`python3 -m venv env`
 
 ## create a virtual environment Windows
 `python3 -m venv env`
@@ -12,8 +14,8 @@ The result is the folder "env"
 
 ## activation of virtual environment
 Linux
-
-`. env/bin/activate`
+    source env/bin/activate
+    . env/bin/activate
 
 normal Windows terminal
 
@@ -32,9 +34,19 @@ Windows
 `env\Scripts\deactivate.bat`
 
 # pip
+Install packages only after activating the virtual environment. On Linux:
+
+    source env/bin/activate
+
+The shell prompt should show `(env)`. Then run the following commands:
+
 ## Upgrade pip
 
 `python -m pip install --upgrade pip`
+
+## Install the project requirements
+
+`python -m pip install -r requirements.txt`
 
 ## Installation django
 
@@ -43,16 +55,10 @@ Windows
 ## Installation of bootstrap
 https://pypi.org/project/django-bootstrap-static/
 
-`pip install django-bootstrap-static`
+Done by requirements.txt
 
 https://getbootstrap.com
 
-## freeze the dependencies to a requirements file.
-
-`python -m pip freeze > requirements.txt`
-
-## install the requirements on the destination host
-`python -m pip install -r requirements.txt`
 
 
 ## check version
@@ -102,3 +108,35 @@ https://django-bootstrap4.readthedocs.io/en/latest/
 
 ## django-environ
 https://django-environ.readthedocs.io/en/latest/
+
+# PyLint
+Please use PyLint local to reduce bad pull requests, but also every pull request will be checked.
+
+https://learndjango.com/tutorials/pre-commit-django
+
+    sudo apt install pylint
+
+Config file
+    ./.pylintrc
+
+Create the config file
+    pylint --generate-rcfile > ~/.pylintrc
+
+Remove TODO from "notes=FIXME,XXX,TODO" in .pylintrc
+
+Add objects,id at "generated-members=" in .pylintrc
+
+Run manually for all files
+    pylint $(git ls-files '*.py')
+
+Test everything
+    pre-commit run --all-files
+
+## Cleanup
+To reset the database and caches to this
+    rm -rf db-data
+    rm logs/*
+    rm -rf src/resultsapp/__pycache__
+    rm -rf src/resultsapp/migrations/__pycache__
+    rm -rf src/running_results/__pycache__
+
