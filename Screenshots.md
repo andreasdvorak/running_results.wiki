@@ -1,92 +1,92 @@
-# Home
-[[images/home.png]]
+# Screenshots
+
+## Public site
+
+![Home page](images/home.png)
 
 ***
 
-# Admin
-**Start**
-[[images/admin_start.png]]
+## Administration
+
+### Start
+![Administration start page](images/admin_start.png)
 
 ***
-**Show User**
-[[images/admin_show_user.png]]
-
-***
-
-**Show Age Groups**
-[[images/admin_show_agegroups.png]]
+### Users
+![Users](images/admin_show_user.png)
 
 ***
 
-**Show Disciplines Distance**
-[[images/admin_show_disciplines_distance.png]]
+### Age groups
+![Age groups](images/admin_show_agegroups.png)
 
 ***
 
-**Show Disciplines Time**
-[[images/admin_show_disciplines_time.png]]
-
-***
-**Show Events**
-[[images/admin_show_events.png]]
+### Distance disciplines
+![Distance disciplines](images/admin_show_disciplines_distance.png)
 
 ***
 
-**Show Member**
-[[images/admin_show_member.png]]
+### Time disciplines
+![Time disciplines](images/admin_show_disciplines_time.png)
+
+***
+### Events
+![Events](images/admin_show_events.png)
 
 ***
 
-**Add Member**
-[[images/admin_add_member.png]]
+### Members
+![Members](images/admin_show_member.png)
 
 ***
 
-**Show Results**
-[[images/admin_show_results.png]]
+### Add a member
+![Add a member](images/admin_add_member.png)
 
 ***
 
-**Add Result**
-[[images/admin_add_result.png]]
+### Results
+![Results](images/admin_show_results.png)
 
 ***
 
-**Export Results**
-[[images/admin_export_results.png]]
+### Add a result
+![Add a result](images/admin_add_result.png)
 
 ***
 
-**Show Results**
-[[images/admin_export_results.png]]
+### Export results
+![Export results](images/admin_export_results.png)
 
 ***
 
-# Public
-**Show Disciplines**
-[[images/public_show_disciplines.png]]
+## Public views
+
+### Disciplines
+![Public disciplines](images/public_show_disciplines.png)
 
 ***
 
-**Show Events**
-[[images/public_show_events.png]]
+### Events
+![Public events](images/public_show_events.png)
 
 ***
 
-**Show Statistics**
-[[images/public_show_statistics.png]]
+### Statistics
+![Public statistics](images/public_show_statistics.png)
 
 ***
 
-**Show Records Male**
-[[images/public_show_records_male.png]]
+### Male records
+![Male records](images/public_show_records_male.png)
 
 ***
 
-**Show annual Records Female**
-[[images/public_show_annual_records_female.png]]
+### Annual female records
+![Annual female records](images/public_show_annual_records_female.png)
 
 ***
 
-**Show club details**
-[[images/public_show_club_details.png]]
+### Club details
+![Club details](images/public_show_club_details.png)

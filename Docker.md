@@ -1,118 +1,87 @@
-# Tuturials
-https://docs.docker.com/compose/
+# Docker deployment
 
-https://docs.docker.com/compose/django/
+The project uses Docker Compose with three services:
 
-# Postgres
-https://hub.docker.com/_/postgres/
+- `web`: the Django development server
+- `db`: PostgreSQL
+- `adminer`: optional database administration UI
 
-The PostgreSQL dependency is in `requirements.txt` with `psycopg2-binary`.
+## Configuration
 
-settings.py
-```
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'postgres',
-        'USER': 'postgres',
-        'PASSWORD': 'hunter2',
-        'HOST': 'db'
-    }
-}
+Create the root `.env` file for Compose:
+
+```dotenv
+POSTGRES_PASSWORD=replace-with-a-local-password
 ```
 
-# Start the application
-The source code and `requirements.txt` are copied into the image during the build.
-After changing `requirements.txt`, rebuild the image before starting the containers:
+Create `src/.env` for Django. The file is copied to `/app/.env` when the image
+is built:
 
-    docker compose up -d --build
+```dotenv
+ALLOWED_HOSTS=localhost,127.0.0.1
+DB_NAME=postgres
+DB_USER=postgres
+DB_PASSWORD=replace-with-the-same-password
+DEBUG=True
+SECRET_KEY=replace-with-a-long-random-value
+```
 
-The `web` container waits until PostgreSQL is ready. Apply the Django migrations after
-the first start or after adding new migration files:
+Do not commit either file. Use a strong password and a unique secret key for
+any environment that is accessible by other people.
 
-    docker compose exec web python manage.py migrate
+## Start the application
+
+From the repository root:
+
+```bash
+docker compose up -d --build
+docker compose exec web python manage.py migrate
+```
 
 Create an administrator account when needed:
 
-    docker compose exec web python manage.py createsuperuser
+```bash
+docker compose exec web python manage.py createsuperuser
+```
 
-The application is available at http://127.0.0.1:8000/ and the administration at
-http://127.0.0.1:8000/admin/.
+Open the application at <http://127.0.0.1:8000/> and the administration site
+at <http://127.0.0.1:8000/admin/>. Adminer is available at
+<http://127.0.0.1:8080/>.
 
-When changing Django models, create migration files locally from the `src` directory,
-then rebuild the image and apply the migrations:
+## Apply code changes
 
-    python manage.py makemigrations
-    docker compose up -d --build
-    docker compose exec web python manage.py migrate
+Rebuild after changing Python dependencies or source code:
 
-# Docker commands
-Build the Docker container image again.
-    docker build -t running_results-web .
+```bash
+docker compose up -d --build
+```
 
-In case of problems to see more output
-    DOCKER_BUILDKIT=0 docker image build -t running_results-web .
+After changing models, create and apply migrations from the `src` directory:
 
-Show all docker container that are running
-    docker ps
+```bash
+cd src
+../env/bin/python manage.py makemigrations
+cd ..
+docker compose up -d --build
+docker compose exec web python manage.py migrate
+```
 
-Show all docker container
-    docker ps -a
+## Useful commands
 
-Show diff of file operations in an image
-    docker diff 921fd93e507d
+```bash
+docker compose ps                 # service status
+docker compose logs -f web        # Django logs
+docker compose logs -f db         # PostgreSQL logs
+docker compose exec web bash      # shell in the web container
+docker compose down               # stop containers
+docker compose down -v            # stop and delete Compose volumes
+```
 
-Show log of a container
-    docker logs -t 8adb0bb101c1
-    docker logs -f 8adb0bb101c1
+The last command deletes database data. Use it only when a complete reset is
+intended.
 
-Stop a container
-    docker kill 8adb0bb101c1
-    docker stop 8adb0bb101c1
+## References
 
-Show CPU of the container
-    docker stats
-
-Remove container
-    docker rm [-f] 8adb0bb101c1
-
-Clean up unused images
-    docker image prune
-
-List all images
-    docker images -a
-
-Remove image
-    docker rmi <id>
-
-Clean up unused volumes
-    docker volume prune
-
-## Docker compose commands
-run docker compose
-    docker compose up
-    docker compose down
-
-run docker compose with a special yml file
-    docker compose -f docker-compose.yml up [--build]
-
-Start containers in the background with `-d` (detach):
-    docker compose up -d
-
-Open bash in container
-    docker exec -it <container-name> bash
-
-Show size of docker
-    docker system df
-
-Inspect images
-    docker inspect <container-id>
-
-# Backup
-## Postgres
-    docker ps
-    docker exec <container id> /usr/bin/pg_dump -U postgres postgres > backup.sql
-
-## env files
-    docker cp <container id>:/app/.env env_1
-    docker cp <container id>:/app/running_results/.env env_2
+- <https://docs.docker.com/compose/>
+- <https://docs.docker.com/compose/django/>
+- <https://hub.docker.com/_/postgres/>

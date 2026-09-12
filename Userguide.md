@@ -1,67 +1,77 @@
-# Get startet
-If the software is running you need to perform some tasks to use it.
+# User guide
+
+The application must be running before completing these steps. See the
+[Docker guide](Docker) for startup instructions.
+
 ## Create a user
-To create a group and user you need to login with the admin account.
+
+Sign in to the Django administration with a superuser account.
 
 [[images/start_page.png]]
 
-At first create a group with permissions to add results.
+Create a group for users who enter results.
 
 [[images/user_and_groups.png]]
 
-Name: normal
-
-alle Permissions
-- for discipline time
-- event
-- member
-- result distance
-- result time
+Use a descriptive name such as `Result editor` and grant only the permissions
+required for the user's tasks, for example permissions for disciplines,
+events, members, and results.
 
 [[images/group_permissions.png]]
 
-Then add a user to the group.
+Create the user, then add the user to the group. The user also needs the
+permission to access the administration site.
 
 [[images/add_user.png]]
 
-Now add the group to the user. The user needs the permission to login to the admin page. Add the group normal.
+Do not give ordinary users superuser status.
 
 [[images/add_permissions_to_user.png]]
 
 
-## Add club detail
-To customize the software add the club details.
+## Add club details
+
+Enter the club details used on public pages and reports.
 
 [[images/add_club.png]]
 
-## Import disciplines distances
-Customize the file import/disciplines_distance.csv
+## Import disciplines
 
-## Import disciplines distances
-Customize the file import/disciplines_time.csv
+Prepare `src/import/disciplines_distance.csv`, then use **Disciplines
+distance** in the administration site and choose **Import CSV with
+disciplines**.
 
-# What is member?
-A member ist a person ( club member ) with results.
+In the Admin area click on disciplines distances and then on "Import CSV with disciplines"
 
-# Two categories of disciplines
-There are to categories of disciplines
-* category distance with the value time
-* category time with the value distance
+For time-based disciplines, prepare `src/import/disciplines_time.csv` and use
+the corresponding **Disciplines time** import action.
 
-# Import disciplines
-## discipline distance
-To import disciplines with the category distance you need the following csv format:
+## What is a member?
 
-minimum time (hh:mm:ss);maximum time (hh:mm:ss);name of distance
+A member is a club member who has one or more recorded results.
 
-e.g.
-00:01:40;00:05:00;800 Meter
+## Discipline categories
 
-## discipline time
-To import disciplines with the category time you need the following csv format:
+There are two categories:
 
-minimum distance in meter;maximum distance in meter;name of time discipline
+- **Distance discipline:** the result is a time, for example 800 metres.
+- **Time discipline:** the result is a distance, for example one hour.
 
-e.g.
+## CSV formats
+
+The import files use semicolons as separators and do not require a header row.
+
+### Distance discipline
+
+```text
+minimum time (hh:mm:ss);maximum time (hh:mm:ss);distance name
+00:01:40;00:05:00;800 metres
+```
+
+### Time discipline
+
+```text
+minimum distance in metres;maximum distance in metres;time discipline name
 8000;21000;1 hour
+```
 

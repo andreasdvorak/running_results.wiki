@@ -12,131 +12,110 @@
 
 The result is the folder "env"
 
-## activation of virtual environment
-Linux
-    source env/bin/activate
+# Development setup
+
+This page describes running Django directly on the host. Docker is the
+recommended way to run the complete application; see the [Docker guide](Docker).
+
+## Prerequisites
+
+### Debian or Ubuntu
+
+```bash
     . env/bin/activate
 
+```
 normal Windows terminal
+Python 3.14 is used by the current Docker image. Use a compatible Python
+version when running locally.
 
-`env\Scripts\activate.bat`
+## Create and activate a virtual environment
 
-Windows PowerShell
+Linux:
 
+```bash
+python3 -m venv env
+source env/bin/activate
+```
+
+Windows Command Prompt:
 `env\Scripts\Activate.ps1`
-
+```bat
+py -m venv env
+env\Scripts\activate.bat
+```
 ## stop environment
-Linux
-`deactivate`
+Windows PowerShell:
 
-Windows
+```powershell
+py -m venv env
+env\Scripts\Activate.ps1
+```
 
-`env\Scripts\deactivate.bat`
-
-# pip
+Install the dependencies after activation:
 Install packages only after activating the virtual environment. On Linux:
-
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
     source env/bin/activate
-
+Leave the environment with `deactivate`.
 The shell prompt should show `(env)`. Then run the following commands:
-
-## Upgrade pip
-
+## Run Django locally
 `python -m pip install --upgrade pip`
-
+Run commands from the `src` directory:
 ## Install the project requirements
-
-`python -m pip install -r requirements.txt`
-
-## Installation django
-
-`python -m pip install django`
-
-## Installation of bootstrap
-https://pypi.org/project/django-bootstrap-static/
-
-Done by requirements.txt
-
-https://getbootstrap.com
-
-
-
-## check version
-
-`python -m django version`
-
-# Create project
-
-`django-admin startproject running_results`
-
-
-# Start
+```bash
+cd src
+python manage.py check
+python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver
+```
+`python -m pip install -r requirements.txt`
+Open <http://127.0.0.1:8000/> and the administration site at
+<http://127.0.0.1:8000/admin/>.
 
-http://127.0.0.1:8000/
+Local execution still needs a reachable PostgreSQL server and a valid `src/.env`.
+For a complete local setup, use Docker Compose instead.
 
-# Apps
+## Project commands
+https://pypi.org/project/django-bootstrap-static/
+Create an application:
+Done by requirements.txt
+```bash
+python manage.py startapp resultsapp
+```
+https://getbootstrap.com
+Create migrations after model changes and apply them:
 
-## resultsapp
-app to manage the results and the additional data
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+## check version
+Run the test suite:
 
-`python manage.py startapp resultsapp`
+```bash
+python manage.py test resultsapp
+```
+`django-admin startproject running_results`
+## Quality checks
 
-## Administration
-`http://127.0.0.1:8000/admin`
+Run the configured checks from the repository root:
+python manage.py runserver
+```bash
+./env/bin/pylint src/resultsapp/tests.py
+./env/bin/pre-commit run --all-files
+```
 
-## Create a superuser
-`python manage.py createsuperuser`
+The Pylint configuration is stored in `.pylintrc`. Do not generate a new
+configuration file unless the project configuration is intentionally changed.
 
-## create a data model for python
-`python manage.py makemigrations`
+## References
 
-## create the database structure
-`python manage.py migrate`
-
-Requirements:
-* The directories migrations in very app folder
-* below the empty file __init__.py
-
-
-## Python shell
-`python manage.py shell`
-
-# Documentation
-## django-bootstrap
-https://django-bootstrap4.readthedocs.io/en/latest/
-
-## django-environ
-https://django-environ.readthedocs.io/en/latest/
-
-# PyLint
-Please use PyLint local to reduce bad pull requests, but also every pull request will be checked.
-
-https://learndjango.com/tutorials/pre-commit-django
-
-    sudo apt install pylint
-
-Config file
+ - [Django documentation](https://docs.djangoproject.com/)
+ - [django-environ documentation](https://django-environ.readthedocs.io/)
+ - [django-bootstrap-static on PyPI](https://pypi.org/project/django-bootstrap-static/)
     ./.pylintrc
-
-Create the config file
-    pylint --generate-rcfile > ~/.pylintrc
-
-Remove TODO from "notes=FIXME,XXX,TODO" in .pylintrc
-
-Add objects,id at "generated-members=" in .pylintrc
-
-Run manually for all files
-    pylint $(git ls-files '*.py')
-
-Test everything
-    pre-commit run --all-files
-
-## Cleanup
-To reset the database and caches to this
-    rm -rf db-data
-    rm logs/*
-    rm -rf src/resultsapp/__pycache__
-    rm -rf src/resultsapp/migrations/__pycache__
-    rm -rf src/running_results/__pycache__
 

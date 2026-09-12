@@ -1,13 +1,25 @@
-Welcome to the running results wiki!
+# Running Results Wiki
 
-The purpose of the software is to organize middle and long distance running results.
+Running Results is an open-source Django application for managing middle- and
+long-distance running results for sports clubs.
 
-The code is based on python with django.
+## Start here
 
-The django project running_results has the following apps
-* users: user who manage the data
-* events: where and when were results archieved
-* reports: all kind of reports of the results for public
-* results: management of the running results
-* distances: management of the running distances
-* members: management of the memebers of the club and their results 
+- [Project setup](help-to-create-the-project)
+- [Docker deployment](Docker)
+- [User guide](Userguide)
+- [Database management](Database-Management)
+- [Testing](Testing)
+- [Troubleshooting](Troubleshooting)
+- [Screenshots](Screenshots)
+
+## Main concepts
+
+- **Members** are club members with recorded results.
+- **Events** describe where and when results were achieved.
+- **Disciplines** describe distance-based or time-based competitions.
+- **Results** connect members, events, and disciplines.
+- **Reports** provide public result and record lists.
+
+The application is written in Python with Django and uses PostgreSQL when run
+with Docker Compose.

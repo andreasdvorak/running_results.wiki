@@ -1,78 +1,96 @@
-# Database creation
-Create migration files
+# Database management
 
-`python manage.py makemigrations`
+All database commands below are run from the repository root unless stated
+otherwise. The Docker Compose database service is named `db`.
 
-Apply migrations to database
+## Migrations
 
-`python manage.py migrate`
+Create migration files after changing Django models:
 
-# Database clean up
-## Clean database via cmd
-Show what would happen
-`python manage.py sqlflush`
-
-```
-BEGIN;
-DELETE FROM "resultsapp_agegroup";
-DELETE FROM "resultsapp_event";
-DELETE FROM "django_admin_log";
-DELETE FROM "resultsapp_distance";
-DELETE FROM "auth_group";
-DELETE FROM "auth_user";
-DELETE FROM "django_session";
-DELETE FROM "resultsapp_member";
-DELETE FROM "auth_user_user_permissions";
-DELETE FROM "resultsapp_result";
-DELETE FROM "django_content_type";
-DELETE FROM "auth_group_permissions";
-DELETE FROM "auth_permission";
-DELETE FROM "auth_user_groups";
-UPDATE "sqlite_sequence" SET "seq" = 0 WHERE "name" IN ('resultsapp_agegroup', 'resultsapp_event', 'django_admin_log', 'resultsapp_distance', 'auth_group', 'auth_user', 'django_session', 'resultsapp_member', 'auth_user_user_permissions', 'resultsapp_result', 'django_content_type', 'auth_group_permissions', 'auth_permission', 'auth_user_groups');
-COMMIT;
+```bash
+docker compose exec web python manage.py makemigrations
 ```
 
-really clear up
-`python manage.py sqlflush | python manage.py dbshell`
+Apply migrations to the database:
 
-## delete files
-delete the following files in very app
-* migrations/__pycache__
-* migrations/0*
+```bash
+docker compose exec web python manage.py migrate
+```
 
-Delete the database file
-* db.sqlite3
+Do not delete migration files to repair a normal schema change. Migration files
+are part of the application source and must be committed.
 
-# dbshell
-## prepare Windows
-Download sqlite-tools-win32-x86 from https://sqlite.org/download.html
+## Reset development data
 
-extract files to path
+To remove all application data while keeping the database container and schema:
 
-make sure the path is in the PATH variable
+```bash
+docker compose exec web python manage.py flush
+```
 
-German: Systemeigenschaften -> Umgebungsvariablen
+The command asks for confirmation and removes data from all Django tables. It
+does not remove migration files.
 
-## run dbshell
-`python manage.py dbshell`
+To remove the complete local PostgreSQL data directory, stop Compose first and
+make a backup if the data matters:
 
-now you can use normal sql commands
+```bash
+docker compose down
+sudo rm -rf db-data
+docker compose up -d --build
+docker compose exec web python manage.py migrate
+```
 
-# unsorted
-## Abfragen der Datenbank der Klasse Post in models von der app blog
-from blog.models import Post
-Post.objects.all()
+## Database shell
 
-from django.contrib.auth.models import Events
-Events.objects.all()
-me = Events.objects.get(username='admin')
-Post.objects.create(author=me, title='Sample title', text='Test')
-Post.objects.filter(author=me)
-Post.objects.filter(title__contains='title')
+Open a PostgreSQL shell in the database container:
 
-## Neuerstellung von Migration und Datenbank durch Löschen von
-migrations/__pycache__
-migrations/0* Dateien
-db.sqlite3
+```bash
+docker compose exec db psql -U postgres -d postgres
+```
 
-Dann das Datenmodel siehe oben neu aufbauen
+Useful Django ORM queries can be run through the application shell:
+
+```bash
+docker compose exec web python manage.py shell
+```
+
+```python
+from resultsapp.models import Member
+Member.objects.all()
+```
+
+## Backup
+
+Create a PostgreSQL custom-format backup:
+
+```bash
+mkdir -p backups
+
+docker compose exec -T db \
+  pg_dump -U postgres -d postgres -Fc \
+  > "backups/running_results_$(date +%Y-%m-%d_%H-%M-%S).dump"
+```
+
+## Restore
+
+Stop the web service before restoring. The restore replaces existing database
+objects and data:
+
+```bash
+docker compose stop web
+
+cat backups/running_results_YYYY-MM-DD_HH-MM-SS.dump \
+  | docker compose exec -T db \
+    pg_restore -U postgres -d postgres --clean --if-exists
+```
+
+Start the web service and verify the application after the restore:
+
+```bash
+docker compose start web
+docker compose exec web python manage.py check
+```
+
+The SQL dump is the preferred backup. A raw `db-data` archive is only useful
+when PostgreSQL is stopped and the exact PostgreSQL version is retained.
