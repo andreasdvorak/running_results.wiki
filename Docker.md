@@ -12,10 +12,26 @@ Create the root `.env` file for Compose:
 
 ```dotenv
 POSTGRES_PASSWORD=replace-with-a-local-password
+INSTANCE_NAME=club1
+WEB_PORT=8000
+DB_PORT=5432
+ADMINER_PORT=8080
 ```
 
-Create `src/.env` for Django. The file is copied to `/app/.env` when the image
-is built:
+`INSTANCE_NAME` identifies the instance and is used for its local data and log
+directories (`db-data/club1` and `logs/club1`).
+`WEB_PORT`, `DB_PORT` and `ADMINER_PORT` are the host ports published by
+Compose. The ports inside the containers remain `8000`, `5432` and `8080`.
+
+The root `.env` file is read by Docker Compose. It supplies Compose settings
+such as the PostgreSQL container password and the published host ports.
+The `src/running_results/.env` file is read by Django inside the web
+container. It supplies application settings such as the database name, user,
+password, debug mode and secret key. `DB_PASSWORD` in the Django environment
+must match `POSTGRES_PASSWORD` in the Compose environment.
+
+Create `src/running_results/.env` for Django. The file is copied to `/app/.env`
+when the image is built:
 
 ```dotenv
 ALLOWED_HOSTS=localhost,127.0.0.1
@@ -47,6 +63,31 @@ docker compose exec web python manage.py createsuperuser
 Open the application at <http://127.0.0.1:8000/> and the administration site
 at <http://127.0.0.1:8000/admin/>. Adminer is available at
 <http://127.0.0.1:8080/>.
+
+## Run multiple instances
+
+Each instance needs a unique Compose project name, host ports, database data
+directory and log directory. Create a separate Compose environment file, for
+example `.env.instance-2`:
+
+```dotenv
+POSTGRES_PASSWORD=replace-with-a-local-password
+INSTANCE_NAME=club2
+WEB_PORT=8001
+DB_PORT=5433
+ADMINER_PORT=8081
+```
+
+The value of `INSTANCE_NAME` automatically separates the database and log
+directories. Start the second instance with:
+
+```bash
+docker compose --env-file .env.instance-2 -p running_results_2 up -d --build
+docker compose --env-file .env.instance-2 -p running_results_2 exec web python manage.py migrate
+```
+
+The second instance is then available at <http://127.0.0.1:8001/> and Adminer
+at <http://127.0.0.1:8081/>.
 
 ## Apply code changes
 
