@@ -37,26 +37,28 @@ Enter the club details used on public pages and reports.
 
 ## Import disciplines
 
-Prepare `src/import/disciplines_distance.csv`, then use **Disciplines
-distance** in the administration site and choose **Import CSV with
-disciplines**.
+Prepare `import/disciplines_distance.csv` on the local computer, then open
+**Disciplines distance** in the administration site and choose **Import CSV
+with disciplines**. Select the local file in the browser and upload it.
 
 In the Admin area click on disciplines distances and then on "Import CSV with disciplines"
 
-For time-based disciplines, prepare `src/import/disciplines_time.csv` and use
-the corresponding **Disciplines time** import action.
+For time-based disciplines, prepare `import/disciplines_time.csv` and use the
+corresponding **Disciplines time** import action. The CSV file remains on the
+local computer; it is uploaded through the browser and does not need to be
+copied into the Docker container.
 
 ## Import data from CSV files
 
 All CSV imports use a semicolon (`;`) as the separator. Files must not contain
 a header row. Import the basic data before importing results:
 
-1. **Age groups:** use `src/import/age_groups.csv` in **Age groups** with
+1. **Age groups:** use `import/age_groups.csv` in **Age groups** with
 	**Import CSV with age groups**.
 2. **Disciplines:** import distance and time disciplines as described above.
-3. **Events:** use `src/import/events.csv` in **Events** with **Import CSV
+3. **Events:** use `import/events.csv` in **Events** with **Import CSV
 	with events**.
-4. **Members:** use `src/import/member.csv` in **Members** with **Import CSV
+4. **Members:** use `import/member.csv` in **Members** with **Import CSV
 	with member**.
 5. **Results:** import distance and time results after the referenced event,
 	member, discipline, and age group already exist.
