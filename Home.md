@@ -7,6 +7,7 @@ long-distance running results for sports clubs.
 
 - [Project setup](help-to-create-the-project)
 - [Docker deployment](Docker)
+- [Linux server deployment](Linux-Server)
 - [User guide](Userguide)
 - [Database management](Database-Management)
 - [Testing](Testing)
